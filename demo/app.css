@@ -1,0 +1,16 @@
+/* Tailwind for the app only. "important" lets its classes win over the page's own plain styles. */
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none) important;
+@source '../app/frontend';
+@source './shim';
+@theme {
+  --color-background: #F5F7FA; --color-foreground: #0D2137; --color-card: #fff; --color-border: #DBE3EF;
+  --color-muted: #E9EEF6; --color-muted-foreground: #5F7188; --color-primary: #46688A;
+}
+#desk :is(p, h1, ul, ol, li, button, input, textarea, table, tr, td, th, div), #desk ::before { border: 0 solid var(--color-border); margin: 0; padding: 0; }
+#desk ul, #desk ol { list-style: none; }
+#desk h1 { font-size: 1.4rem; }
+#desk textarea { min-height: 0; }
+/* The app fills the screen in Retool; here it sits inside a panel. */
+@layer base { #desk main { min-height: 0 !important; } }

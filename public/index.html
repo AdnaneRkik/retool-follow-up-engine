@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Follow-up Desk: a Retool workflow that chases until someone answers | Adnane R. Automations</title>
+  <meta name="description" content="One Retool workflow sends the follow-ups, waits, escalates, and stops for approval when money is involved. Run it on made-up cases, or break one and see what happens." />
+  <link rel="canonical" href="https://adnaneautomations.com/demos/follow-up-desk/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="build/app.css?v=1" />
+  <style>
+    .page, .top__in { max-width: 1180px; }
+    #lines { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 4px; font-size: .93rem; color: var(--ink-soft); }
+    #lines b { display: inline-block; min-width: 88px; font: 400 .84rem var(--mono); color: var(--ink); }
+    #result { margin-top: 16px; }
+    #desk { padding: 0; overflow: hidden; }
+    #desk main { min-height: 0; background: none; padding: clamp(18px, 3vw, 28px); }
+    #desk [role=tabpanel] { background: none; }
+    figure { margin: 0; } figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; display: block; } figcaption { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <main class="page">
+    <span class="tag">Demo with made-up data</span>
+    <h1>Follow-up Desk</h1>
+    <p class="lead">Late vendors, damaged shipments, credits nobody paid. One Retool workflow sends the message, waits, sends the next one, then escalates. When money is involved it stops and asks a person.</p>
+
+    <section class="panel" id="intro">
+      <h2>Try it here</h2>
+      <p style="margin:0 0 16px">The app and workflow were built in Retool. This page runs the same code on a small database inside your browser, so you don't need a Retool login. No message is sent to anyone.</p>
+      <p class="row" style="margin:0"><button class="btn btn--main" id="start">Start the demo</button><span class="muted">Loads about 6 MB</span></p>
+      <p class="note note--bad" id="startError" role="alert" hidden></p>
+    </section>
+
+    <div id="demo" hidden>
+      <section class="panel">
+        <h2>The workflow</h2>
+        <p class="muted" style="margin:0 0 14px">In Retool this runs on a schedule, every two hours on working days. Here you press the button.</p>
+        <div class="row">
+          <button class="btn btn--main" id="run">Run the workflow</button>
+          <button class="btn" id="day">Let a day pass</button>
+          <button class="btn" id="break" aria-pressed="false">Break PO-1041</button>
+          <button class="btn" id="reset">Start over</button>
+        </div>
+        <div class="note" id="result" role="status">Seven cases are due. Run the workflow.</div>
+        <ul id="lines"></ul>
+      </section>
+      <section class="panel" id="desk" aria-label="Follow-up desk app"></section>
+    </div>
+
+    <section class="panel">
+      <h2>What happens when something goes wrong</h2>
+      <ul class="plain">
+        <li>One case fails: the others still go through, and the run is marked as failed with the name of the case.</li>
+        <li>The same step runs twice: the database refuses the second message.</li>
+        <li>A contact has no email address: nothing goes out, and a person can fix the address and put the case back in line.</li>
+        <li>Two people decide the same approval: the first decision stands.</li>
+        <li>Someone misspells a field in a message: the settings screen refuses it.</li>
+      </ul>
+      <p style="margin:14px 0 0">These cases and more are covered by 29 automated checks, run on the same code this page uses. I checked Retool's own screens and schedule by hand.</p>
+    </section>
+
+    <section class="panel">
+      <h2>In Retool</h2>
+      <p style="margin:0 0 16px">My first run showed green and had handled none of the seven cases. Retool's Loop block hides failed items by default. So two blocks after the loop check the database and fail the run if a case was missed.</p>
+      <figure><img src="workflow.png" alt="The workflow in Retool: schedule on the left, blocks on the right, and below them a failed run whose log says 1 of 7 cases failed: PO-1041" loading="lazy" width="3000" height="2000" /><figcaption class="muted">A test run with one case broken on purpose. Six cases went through and the log names the seventh.</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>What it does not do</h2>
+      <ul class="plain">
+        <li>Messages are stored, not sent. For real use, one block is added that sends them through your email service.</li>
+        <li>It does not read replies. A person marks a case as answered.</li>
+        <li>Waiting times count every hour, weekends included.</li>
+        <li>Anyone who can open the app can approve. Real use needs an approver group.</li>
+      </ul>
+      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://github.com/AdnaneRkik/retool-follow-up-engine">Read the code</a><a class="btn" href="https://adnaneautomations.com/#contact">Ask about your process</a></p>
+    </section>
+  </main>
+  <footer class="foot">Built by Adnane Rkik. The companies, people and cases are made up.</footer>
+  <script type="module" src="build/app.js?v=1"></script>
+</body>
+</html>

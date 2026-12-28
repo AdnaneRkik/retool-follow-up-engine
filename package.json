@@ -1,0 +1,14 @@
+{
+  "name": "retool-follow-up-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/run.mjs", "build": "node demo/build.mjs" },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  }
+}
