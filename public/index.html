@@ -6,8 +6,16 @@
   <title>Follow-up Desk: a Retool workflow that chases until someone answers | Adnane R. Automations</title>
   <meta name="description" content="One Retool workflow sends the follow-ups, waits, escalates, and stops for approval when money is involved. Run it on made-up cases, or break one and see what happens." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/follow-up-desk/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/follow-up-desk/" />
+  <meta property="og:title" content="Follow-up Desk: a Retool workflow that chases until someone answers" />
+  <meta property="og:description" content="One Retool workflow sends the follow-ups, waits, escalates, and stops for approval when money is involved. Run it on made-up cases, or break one and see what happens." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/follow-up-desk/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=3" />
   <link rel="stylesheet" href="build/app.css?v=1" />
   <style>
     .page, .top__in { max-width: 1180px; }
@@ -21,17 +29,19 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a></div></header>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
   <main class="page">
     <span class="tag">Demo with made-up data</span>
     <h1>Follow-up Desk</h1>
     <p class="lead">Late vendors, damaged shipments, credits nobody paid. One Retool workflow sends the message, waits, sends the next one, then escalates. When money is involved it stops and asks a person.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>Retool, PostgreSQL</dd></div><div><dt>Useful when</dt><dd>People chase vendors and approvals by hand</dd></div><div><dt>Test result</dt><dd>29 automated checks, all passing</dd></div></dl>
 
     <section class="panel" id="intro">
       <h2>Try it here</h2>
       <p style="margin:0 0 16px">The app and workflow were built in Retool. This page runs the same code on a small database inside your browser, so you don't need a Retool login. No message is sent to anyone.</p>
       <p class="row" style="margin:0"><button class="btn btn--main" id="start">Start the demo</button><span class="muted">Loads about 6 MB, the first time can take ten seconds</span></p>
       <p class="note note--bad" id="startError" role="alert" hidden></p>
+      <img src="app.jpg" width="1704" height="1272" alt="The demo after one run: seven cases handled, two waiting for approval with Reject and Approve buttons" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-top:20px;cursor:pointer" onclick="document.getElementById('start').click()" />
     </section>
 
     <div id="demo" hidden>
