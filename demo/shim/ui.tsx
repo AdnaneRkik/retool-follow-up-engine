@@ -10,10 +10,10 @@ export const Button = ({ variant, size, className, type = 'button', ...rest }: a
 export const Input = ({ className, ...rest }: any) => <input className={cx(field, className)} {...rest} />;
 export const Textarea = ({ className, ...rest }: any) => <textarea className={cx(field, className)} {...rest} />;
 
-export const Table = ({ children }: any) => <div className="overflow-x-auto"><table className="w-full text-sm">{children}</table></div>;
+export const Table = ({ children, className }: any) => <div className="overflow-x-auto"><table className={cx('w-full text-sm', className)}>{children}</table></div>;
 export const TableHeader = (props: any) => <thead {...props} />;
 export const TableBody = (props: any) => <tbody {...props} />;
-export const TableRow = (props: any) => <tr className="border-b border-border" {...props} />;
+export const TableRow = ({ className, ...rest }: any) => <tr className={cx('border-b border-border', className)} {...rest} />;
 export const TableHead = ({ className, ...rest }: any) => <th className={cx('px-3 py-2 font-medium text-muted-foreground', className?.includes('text-right') ? '' : 'text-left', className)} {...rest} />;
 export const TableCell = ({ className, ...rest }: any) => <td className={cx('px-3 py-3 align-middle', className)} {...rest} />;
 

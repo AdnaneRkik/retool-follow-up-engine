@@ -46,6 +46,8 @@ export default function App() {
   const answer = useMarkAnswered()
   const [note, setNote] = useState('')
   const [openCase, setOpenCase] = useState<number | null>(null)
+  // After a decision the list moves up. Without a short pause, a double click would also decide the payment that takes its place.
+  const [paused, setPaused] = useState(false)
 
   const refresh = () => {
     approvals.trigger()
@@ -68,6 +70,13 @@ export default function App() {
     refresh()
   }
 
+  const decideOn = async (row: Approval, decision: 'approved' | 'rejected') => {
+    if (paused) return
+    setPaused(true)
+    await act(() => decide.trigger({ id: row.id, decision }).result, `${row.reference} ${decision}`, `${row.reference} was already decided`)
+    setTimeout(() => setPaused(false), 1200)
+  }
+
   const pending = (approvals.data ?? []) as Approval[]
   const rows = (cases.data ?? []) as Case[]
   const stepRows = (steps.data ?? []) as Step[]
@@ -87,7 +96,7 @@ export default function App() {
       <Tabs defaultValue="approvals">
         <TabsList>
           <TabsTrigger value="approvals">Approvals ({pending.length})</TabsTrigger>
-          <TabsTrigger value="cases">Cases{flagged > 0 && ` (${flagged} flagged)`}</TabsTrigger>
+          <TabsTrigger value="cases">Cases{flagged > 0 && <> ({flagged}<span className="max-md:hidden"> flagged</span>)</>}</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
 
@@ -97,18 +106,18 @@ export default function App() {
           <ul className="divide-y rounded-md border bg-card empty:hidden">
             {pending.map((row) => (
               <li key={row.id} className="flex flex-wrap items-center gap-4 p-4">
-                <div className="min-w-64 flex-1">
+                <div className="w-full md:w-auto md:min-w-64 md:flex-1">
                   <p className="text-sm font-medium">{row.reference} <span className="font-normal text-muted-foreground">{row.process}</span></p>
                   <p className="mt-1 text-sm">{row.reason}</p>
                 </div>
-                <p className="w-24 text-right text-lg font-semibold tabular-nums">{money(row.amount)}</p>
+                <p className="text-lg font-semibold tabular-nums md:w-24 md:text-right">{money(row.amount)}</p>
                 <div className="flex gap-2">
-                  <Button size="sm" variant="outline" disabled={decide.loading}
-                    onClick={() => act(() => decide.trigger({ id: row.id, decision: 'rejected' }).result, `${row.reference} rejected`, `${row.reference} was already decided`)}>
+                  <Button size="sm" variant="outline" disabled={paused} aria-label={`Reject ${row.reference}`}
+                    onClick={() => decideOn(row, 'rejected')}>
                     Reject
                   </Button>
-                  <Button size="sm" disabled={decide.loading}
-                    onClick={() => act(() => decide.trigger({ id: row.id, decision: 'approved' }).result, `${row.reference} approved`, `${row.reference} was already decided`)}>
+                  <Button size="sm" disabled={paused} aria-label={`Approve ${row.reference}`}
+                    onClick={() => decideOn(row, 'approved')}>
                     Approve
                   </Button>
                 </div>
@@ -118,24 +127,24 @@ export default function App() {
         </TabsContent>
 
         <TabsContent value="cases" className="mt-4 rounded-md border bg-card">
-          <Table>
-            <TableHeader>
+          <Table className="max-md:block">
+            <TableHeader className="max-md:hidden">
               <TableRow>
                 <TableHead>Case</TableHead><TableHead>Contact</TableHead><TableHead className="text-right">Amount</TableHead>
                 <TableHead>Status</TableHead><TableHead>Next step</TableHead><TableHead />
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody className="max-md:block">
               {rows.map((row) => (
                 <Fragment key={row.id}>
-                  <TableRow>
-                    <TableCell><span className="font-medium">{row.reference}</span><br /><span className="text-xs text-muted-foreground">{row.process}</span></TableCell>
-                    <TableCell>{row.contact_name}</TableCell>
-                    <TableCell className="text-right tabular-nums">{money(row.amount)}</TableCell>
-                    <TableCell><Status value={row.status} />{row.last_error && <p className="mt-1 text-xs text-red-700">{row.last_error}</p>}</TableCell>
-                    <TableCell className="whitespace-nowrap text-sm">{row.status === 'open' && `Step ${row.step_no}, ${when(row.next_due_at)}`}</TableCell>
-                    <TableCell>
-                      <div className="flex justify-end gap-2">
+                  <TableRow className="max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:py-2">
+                    <TableCell className="max-md:py-1"><span className="font-medium">{row.reference}</span><br /><span className="text-xs text-muted-foreground">{row.process}</span></TableCell>
+                    <TableCell className="max-md:py-1">{row.contact_name}</TableCell>
+                    <TableCell className="text-right tabular-nums max-md:py-1">{money(row.amount)}</TableCell>
+                    <TableCell className="max-md:w-full max-md:whitespace-normal max-md:py-1"><Status value={row.status} />{row.last_error && <p className="mt-1 text-xs text-red-700">{row.last_error}</p>}</TableCell>
+                    <TableCell className="whitespace-nowrap text-sm max-md:py-1 max-md:empty:hidden">{row.status === 'open' && `Step ${row.step_no}, ${when(row.next_due_at)}`}</TableCell>
+                    <TableCell className="max-md:py-1">
+                      <div className="flex gap-2 md:justify-end">
                         {['open', 'escalated', 'needs_attention'].includes(row.status) && (
                           <Button size="sm" variant="outline" disabled={answer.loading}
                             onClick={() => act(() => answer.trigger({ id: row.id }).result, `${row.reference} marked as answered, no more follow-ups`, `${row.reference} had already moved on`)}>
@@ -150,8 +159,8 @@ export default function App() {
                     </TableCell>
                   </TableRow>
                   {openCase === row.id && (
-                    <TableRow>
-                      <TableCell colSpan={6} className="whitespace-normal bg-background">
+                    <TableRow className="max-md:block">
+                      <TableCell colSpan={6} className="max-md:block whitespace-normal bg-background">
                         <CaseDetails key={`${row.status} ${row.step_no}`} row={row} onRetried={(text) => { setNote(text); setOpenCase(null); refresh() }} />
                       </TableCell>
                     </TableRow>

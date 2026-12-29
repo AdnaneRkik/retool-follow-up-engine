@@ -13,6 +13,8 @@ const say = (text: string, bad = false) => { $('result').textContent = text; $('
 const showLines = (lines: [string, string][]) => {
   $('lines').replaceChildren(...lines.map(([ref, text]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = ref; li.append(b, ' ', text); return li; }));
 };
+let page: any, times = 0;
+const showApp = () => page.render(<App key={times++} />);
 const refreshApp = () => window.dispatchEvent(new Event('focus'));
 const busy = async (work: () => Promise<void>) => {
   buttons.forEach((b) => { b.disabled = true; });
@@ -57,6 +59,7 @@ $('reset').onclick = () => busy(async () => {
   await all.fresh();
   await setBroken(false);
   showLines([]);
+  showApp();
   say('Back to the start. Seven cases are due.');
 });
 
@@ -77,7 +80,8 @@ $('start').onclick = async () => {
     all = createEngine(db, (name: string) => files[name]);
     (globalThis as any).retoolDb = retoolDb(db);
     await all.fresh();
-    createRoot($('desk')).render(<App />);
+    page = createRoot($('desk'));
+    showApp();
     $('intro').hidden = true;
     $('demo').hidden = false;
     $('run').focus();
