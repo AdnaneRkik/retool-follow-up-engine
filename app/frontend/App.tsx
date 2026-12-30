@@ -87,7 +87,7 @@ export default function App() {
     <main className="mx-auto min-h-screen max-w-6xl bg-background px-6 py-8 text-foreground">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight">Follow-up desk</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Demo with made-up data. Messages are stored, not sent.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Sample data. Messages are stored, not sent.</p>
       </header>
 
       {loadError && <p role="alert" className="mb-4 text-sm text-red-700">Could not load: {loadError}</p>}

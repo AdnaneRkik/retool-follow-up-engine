@@ -4,7 +4,7 @@
 
 **[Try it in your browser](https://adnaneautomations.com/demos/follow-up-desk/)**: run the workflow, approve a refund, or break a case and see what happens. No Retool login needed.
 
-This is a demo on made-up data. Messages go to an `outbox` table and are not sent.
+It runs on sample data. Messages go to an `outbox` table and are not sent.
 
 ![Approvals screen](screenshots/approvals.png)
 
