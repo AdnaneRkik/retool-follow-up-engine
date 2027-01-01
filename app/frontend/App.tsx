@@ -145,7 +145,7 @@ export default function App() {
                     <TableCell className="whitespace-nowrap text-sm max-md:py-1 max-md:empty:hidden">{row.status === 'open' && `Step ${row.step_no}, ${when(row.next_due_at)}`}</TableCell>
                     <TableCell className="max-md:py-1">
                       <div className="flex gap-2 md:justify-end">
-                        {['open', 'escalated', 'needs_attention'].includes(row.status) && (
+                        {['open', 'waiting_approval', 'escalated', 'needs_attention'].includes(row.status) && (
                           <Button size="sm" variant="outline" disabled={answer.loading}
                             onClick={() => act(() => answer.trigger({ id: row.id }).result, `${row.reference} marked as answered, no more follow-ups`, `${row.reference} had already moved on`)}>
                             They answered

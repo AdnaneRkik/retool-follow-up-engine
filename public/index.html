@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=3" />
+  <link rel="stylesheet" href="demo.css?v=4" />
   <link rel="stylesheet" href="build/app.css?v=2" />
   <style>
     .page, .top__in { max-width: 1180px; }
@@ -33,8 +33,9 @@
   <main class="page">
     <span class="tag">Sample data</span>
     <h1>Follow-up Desk</h1>
+    <p class="q">No more "did anybody write to them again?"</p>
     <p class="lead">Late vendors, damaged shipments, credits nobody paid. One Retool workflow sends the message, waits, sends the next one, then escalates. When money is involved it stops and asks a person.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>Retool, PostgreSQL</dd></div><div><dt>Useful when</dt><dd>People chase vendors and approvals by hand</dd></div><div><dt>Test result</dt><dd>29 automated checks, all passing</dd></div></dl>
+    <dl class="facts"><div><dt>Built with</dt><dd>Retool, PostgreSQL</dd></div><div><dt>Useful when</dt><dd>People chase vendors and approvals by hand</dd></div><div><dt>Test result</dt><dd>7 cases handled in one run. One that fails never stops the others</dd></div></dl>
 
     <section class="panel" id="intro">
       <h2>Try it here</h2>
@@ -44,7 +45,7 @@
       <img src="app.jpg" width="1704" height="1272" alt="The desk after one run: seven cases handled, two waiting for approval with Reject and Approve buttons" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin-top:20px;cursor:pointer" onclick="document.getElementById('start').click()" />
     </section>
 
-    <div id="demo" hidden>
+    <div id="stage" hidden>
       <section class="panel">
         <h2>The workflow</h2>
         <p class="muted" style="margin:0 0 14px">In Retool this runs on a schedule, every two hours on working days. Here you press the button.</p>
@@ -79,17 +80,20 @@
     </section>
 
     <section class="panel">
-      <h2>What it does not do</h2>
+      <h2>What I connect for you</h2>
+      <p style="margin-top:0">Your email service, your list of open cases, and the payment system for approved refunds. Here messages are stored, not sent, and an approval is recorded with name and time.</p>
+      <h3 style="font-size:1.02rem;margin:22px 0 8px">Good to know</h3>
       <ul class="plain">
-        <li>Messages are stored, not sent. For real use, one block is added that sends them through your email service.</li>
         <li>It does not read replies. A person marks a case as answered.</li>
+        <li>Texts, recipients and waiting times are changed in the settings. Adding or removing a step is still a job for me.</li>
         <li>Waiting times count every hour, weekends included.</li>
         <li>Anyone who can open the app can approve. Real use needs an approver group.</li>
       </ul>
-      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://github.com/AdnaneRkik/retool-follow-up-engine">Read the code</a><a class="btn" href="https://adnaneautomations.com/#contact">Ask about your process</a></p>
+      <p style="margin:16px 0 0">I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
+      <p class="row" style="margin:14px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your process</a><a class="btn" href="https://github.com/AdnaneRkik/retool-follow-up-engine">Read the code</a><a class="btn" href="https://adnaneautomations.com/about#faq">Common questions</a></p>
     </section>
   </main>
   <footer class="foot">Built by Adnane Rkik. Example companies and sample cases.</footer>
-  <script type="module" src="build/app.js?v=3"></script>
+  <script type="module" src="build/app.js?v=4"></script>
 </body>
 </html>

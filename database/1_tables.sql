@@ -26,7 +26,7 @@ CREATE TABLE cases (
   last_error text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-CREATE TABLE outbox (                            -- demo: messages are written here, not sent
+CREATE TABLE outbox (                            -- messages are written here, not sent
   id serial PRIMARY KEY,
   case_id int NOT NULL REFERENCES cases(id),
   step_no int NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE approvals (
   step_no int NOT NULL,
   amount numeric(10,2),
   reason text NOT NULL,
-  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'withdrawn')),
   decided_by text,
   decided_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),

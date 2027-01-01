@@ -10,7 +10,7 @@ It runs on sample data. Messages go to an `outbox` table and are not sent.
 
 ## What it does
 - Each open case has a next step and a due time. The workflow picks up what is due and does that step.
-- Steps, wording and waiting times live in a settings table, so an ops lead changes them without a developer.
+- Texts, recipients and waiting times live in a settings table, so an ops lead changes them without a developer.
 - Anything that moves money stops and waits for a person to approve or reject it.
 - Every case shows its history: each message as it was written, and who did what.
 
@@ -37,7 +37,7 @@ This is a run with one case broken on purpose:
 - `workflow/`: the code in each workflow block, plus `follow_up_engine.json` to import into Retool
 - `app/`: the page (React) and its functions (TypeScript and SQL)
 - `test/`: runs the same SQL, JavaScript and TypeScript against a local Postgres
-- `demo/` and `public/`: the page above. `npm run build` bundles the app and a Postgres that runs in the browser
+- `page/` and `public/`: the page above. `npm run build` bundles the app and a Postgres that runs in the browser
 - `BUILD_STEPS.md`: how to put it together in Retool
 
 ## Test
@@ -51,6 +51,7 @@ npm test
 The tests cover the code, not Retool's own screens or scheduler; those were checked by hand.
 
 - Messages are stored, not sent. Real use adds one block that sends them through an email service.
+- An approval is recorded with name and time. The refund or deduction itself is not made here, that needs a block for your payment system.
 - Nothing reads replies: a person marks a case as answered.
 - Waiting times count every hour, weekends included.
 - Anyone who can open the app can approve. Real use needs an approver group.

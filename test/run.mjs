@@ -2,7 +2,7 @@
 // Usage: npm install && npm test (Node 22.18+)
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
-import { createEngine, retoolDb } from '../demo/engine.mjs';
+import { createEngine, retoolDb } from '../page/engine.mjs';
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const fn = {};
 for (const name of ['listApprovals', 'decideApproval', 'listCases', 'markAnswered', 'retryCase', 'getHistory', 'listSteps', 'saveStep'])
@@ -71,10 +71,10 @@ await fresh();
 await engine();
 check('a clean run logs no error', (await one('SELECT count(*)::int n FROM run_errors')).n === 0);
 await fresh();
-await db.query("ALTER TABLE outbox ADD CONSTRAINT demo_fault CHECK (subject NOT LIKE '%PO-1041%')");
+await db.query("ALTER TABLE outbox ADD CONSTRAINT simulated_fault CHECK (subject NOT LIKE '%PO-1041%')");
 await engine();
 check('one failing case does not stop the other six, and the run error names it', (await newMessages()) === 3 && (await one('SELECT count(*)::int n FROM approvals')).n === 2 && (await one('SELECT error FROM run_errors')).error.includes('1 of 7 cases failed: PO-1041'));
-await db.query("ALTER TABLE outbox DROP CONSTRAINT demo_fault");
+await db.query("ALTER TABLE outbox DROP CONSTRAINT simulated_fault");
 await db.query("UPDATE cases SET claimed_until = now() - interval '1 minute' WHERE claimed_until IS NOT NULL");
 await engine();
 check('the failed case goes out once the problem is fixed', (await one("SELECT count(*)::int n FROM outbox o JOIN cases c ON c.id = o.case_id WHERE reference = 'PO-1041'")).n === 1);

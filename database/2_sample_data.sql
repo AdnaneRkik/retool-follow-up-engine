@@ -1,4 +1,4 @@
--- Made-up data for a made-up auto parts store. Every address uses example.com.
+-- Sample data for an example auto parts store. Every address uses example.com.
 INSERT INTO followup_steps (process, step_no, action, send_to, subject, body, wait_hours) VALUES
 ('Vendor backorder', 1, 'email', 'contact', 'Ship date for {reference}', 'Hi {contact_name}, order {reference} is still on backorder. Could you confirm the ship date?', 48),
 ('Vendor backorder', 2, 'email', 'contact', 'Second request: ship date for {reference}', 'Hi {contact_name}, we still need a ship date for {reference}. The customer is waiting.', 24),

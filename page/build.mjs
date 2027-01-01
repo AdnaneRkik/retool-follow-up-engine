@@ -15,16 +15,16 @@ const files = Object.fromEntries(['database', 'workflow'].flatMap((dir) =>
 
 const replace = { name: 'retool-parts', setup(b) {
   // Retool provides these two folders inside its editor. Here they are small stand-ins.
-  b.onResolve({ filter: /^\.\/hooks\/backend$/ }, () => ({ path: resolve(root, 'demo/shim/hooks.ts') }));
-  b.onResolve({ filter: /^\.\/lib\/shadcn\// }, () => ({ path: resolve(root, 'demo/shim/ui.tsx') }));
+  b.onResolve({ filter: /^\.\/hooks\/backend$/ }, () => ({ path: resolve(root, 'page/shim/hooks.ts') }));
+  b.onResolve({ filter: /^\.\/lib\/shadcn\// }, () => ({ path: resolve(root, 'page/shim/ui.tsx') }));
   b.onResolve({ filter: /^repo-files$/ }, () => ({ path: 'repo-files', namespace: 'files' }));
   b.onLoad({ filter: /.*/, namespace: 'files' }, () => ({ contents: JSON.stringify(files), loader: 'json' }));
 } };
 await build({
-  entryPoints: [resolve(root, 'demo/main.tsx')], outfile: resolve(out, 'app.js'), bundle: true, format: 'esm', minify: true,
+  entryPoints: [resolve(root, 'page/main.tsx')], outfile: resolve(out, 'app.js'), bundle: true, format: 'esm', minify: true,
   jsx: 'automatic', external: ['./pglite/index.js'], define: { 'process.env.NODE_ENV': '"production"' }, plugins: [replace],
 });
-execFileSync(resolve(root, 'node_modules/.bin/tailwindcss'), ['-i', 'demo/app.css', '-o', 'public/build/app.css', '--minify'], { cwd: root, stdio: 'inherit' });
+execFileSync(resolve(root, 'node_modules/.bin/tailwindcss'), ['-i', 'page/app.css', '-o', 'public/build/app.css', '--minify'], { cwd: root, stdio: 'inherit' });
 
 const dist = resolve(root, 'node_modules/@electric-sql/pglite/dist');
 mkdirSync(resolve(out, 'pglite'));

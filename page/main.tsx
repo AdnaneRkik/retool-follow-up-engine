@@ -2,7 +2,7 @@
 import { createRoot } from 'react-dom/client';
 import App from '../app/frontend/App.tsx';
 import { createEngine, retoolDb } from './engine.mjs';
-// @ts-ignore built by demo/build.mjs
+// @ts-ignore built by page/build.mjs
 import files from 'repo-files';
 
 const $ = (id: string) => document.getElementById(id) as HTMLButtonElement;
@@ -18,7 +18,7 @@ const showApp = () => page.render(<App key={times++} />);
 const refreshApp = () => window.dispatchEvent(new Event('focus'));
 const busy = async (work: () => Promise<void>) => {
   buttons.forEach((b) => { b.disabled = true; });
-  try { await work(); } catch (error: any) { say(`Something went wrong: ${error.message}. "Start over" resets the demo.`, true); }
+  try { await work(); } catch (error: any) { say(`Something went wrong: ${error.message}. "Start over" loads fresh sample data.`, true); }
   buttons.forEach((b) => { b.disabled = false; });
   refreshApp();
 };
@@ -36,8 +36,8 @@ const runWorkflow = async () => {
   else say(plans.length ? `Run finished. ${plans.length} ${plans.length === 1 ? 'case' : 'cases'} handled.` : 'Run finished. Nothing was due, so nothing was sent.');
 };
 const setBroken = async (value: boolean) => {
-  await db.query('ALTER TABLE outbox DROP CONSTRAINT IF EXISTS demo_fault');
-  if (value) await db.query("ALTER TABLE outbox ADD CONSTRAINT demo_fault CHECK (subject NOT LIKE '%PO-1041%') NOT VALID");
+  await db.query('ALTER TABLE outbox DROP CONSTRAINT IF EXISTS simulated_fault');
+  if (value) await db.query("ALTER TABLE outbox ADD CONSTRAINT simulated_fault CHECK (subject NOT LIKE '%PO-1041%') NOT VALID");
   broken = value;
   $('break').textContent = value ? 'Repair PO-1041' : 'Break PO-1041';
   $('break').setAttribute('aria-pressed', String(value));
@@ -83,10 +83,10 @@ $('start').onclick = async () => {
     page = createRoot($('desk'));
     showApp();
     $('intro').hidden = true;
-    $('demo').hidden = false;
+    $('stage').hidden = false;
     $('run').focus();
   } catch (error: any) {
-    $('startError').textContent = `The demo could not start: ${error.message}. The screenshots and code are on GitHub.`;
+    $('startError').textContent = `This page could not start: ${error.message}. The screenshots and code are on GitHub.`;
     $('startError').hidden = false;
     $('start').disabled = false;
     $('start').textContent = 'Try again';

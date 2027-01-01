@@ -1,6 +1,6 @@
 // Decides what happens to each case. Reads only; the next block does the writing.
 const fill = (text, row) =>
-  (text || '').replace(/\{(\w+)\}/g, (match, key) => {
+  (text || '').replace(/\{([^{}]*)\}/g, (match, key) => {
     if (!['reference', 'contact_name', 'amount', 'process'].includes(key) || row[key] === null || row[key] === undefined) {
       throw new Error(`Template field ${match} has no value`);
     }

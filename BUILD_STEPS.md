@@ -5,7 +5,7 @@ This was built on Retool's free plan in December 2026.
 ## 1. Database
 Run `database/1_tables.sql`, then `database/2_sample_data.sql` on Retool Database.
 
-To start over, run `database/3_reset_demo.sql`, then `database/2_sample_data.sql` again.
+To start over, run `database/3_reset.sql`, then `database/2_sample_data.sql` again.
 
 ## 2. Workflow: `follow_up_engine`
 Create an empty workflow, open its menu, choose **Import from JSON** and pick `workflow/follow_up_engine.json`. If a block shows no resource, select Retool Database. The import is refused if a workflow with the same name already exists in that folder. The schedule is not part of the file, so set it under **Triggers**.
@@ -34,7 +34,7 @@ In these functions `$1, $2, $3` must appear in that order in the SQL text. Retoo
 ## 4. Check it
 1. Run the workflow once. Expect 4 new messages in `outbox` (the sample data already has 7 older ones), 2 pending approvals and 1 case marked `needs_attention`.
 2. Run it again. Nothing new should appear.
-3. Break one case and run on fresh data: `ALTER TABLE outbox ADD CONSTRAINT demo_fault CHECK (subject NOT LIKE '%PO-1041%')`. The other six cases should go through and `run_errors` should name PO-1041. Then drop the constraint. The case goes out on the first run after its 10-minute claim ends.
+3. Break one case and run on fresh data: `ALTER TABLE outbox ADD CONSTRAINT simulated_fault CHECK (subject NOT LIKE '%PO-1041%')`. The other six cases should go through and `run_errors` should name PO-1041. Then drop the constraint. The case goes out on the first run after its 10-minute claim ends.
 4. Approve a request. It should leave the list, and the decision and the person should be in `approvals`.
 5. Open **Fix** on the flagged case, enter an address and press **Try again**. It goes out on the next run.
 6. In Settings, type `{refrence}` in a message and save. It should be refused.
