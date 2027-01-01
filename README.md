@@ -1,5 +1,7 @@
 # Follow-up engine for Retool
 
+[![Tests](https://github.com/AdnaneRkik/retool-follow-up-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/retool-follow-up-engine/actions/workflows/tests.yml)
+
 "Email, wait, email again, escalate" for any team, run by one scheduled Retool Workflow instead of a separate timer per case. A small Retool app sits on top for approvals and settings.
 
 **[Try it in your browser](https://adnaneautomations.com/demos/follow-up-desk/)**: run the workflow, approve a refund, or break a case and see what happens. No Retool login needed.
